@@ -1,0 +1,9 @@
+tensorflow==2.15.0
+mediapipe==0.10.9
+protobuf==3.20.3
+opencv-python==4.9.0.80
+ultralytics
+scikit-learn
+matplotlib
+seaborn
+numpy<2.0.0
