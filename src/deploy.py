@@ -72,21 +72,24 @@ while cap.isOpened():
         res = model.predict(np.expand_dims(sequence, axis=0), verbose=0)[0]
         shoplifting_prob = res[1]
 
-        if shoplifting_prob > threshold: 
-            sentence = "!!! THEFT DETECTED !!!"
-            color = (0, 0, 255)
-        else:
-            sentence = "Normal Behavior"
-            color = (0, 255, 0)
-
-        cv2.rectangle(frame, (0,0), (640, 40), color, -1)
-        cv2.putText(frame, f"{sentence} ({shoplifting_prob*100:.1f}%)", (10,30), 
-                   cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2, cv2.LINE_AA)
-        
         if pose_results.pose_landmarks:
             mp.solutions.drawing_utils.draw_landmarks(frame, pose_results.pose_landmarks, mp_pose.POSE_CONNECTIONS)
 
-    cv2.imshow('Sentinel AI - GitHub Version', frame)
+    width = frame.shape[1]
+    panel = np.full((76, width, 3), (34, 30, 26), dtype=np.uint8)
+    ready = len(sequence) == 30 and pose_results.pose_landmarks is not None
+    label = "Waiting for pose" if not pose_results.pose_landmarks else f"Collecting frames  {len(sequence)}/30"
+    accent = (203, 217, 157)
+    if ready:
+        label = "Review segment" if shoplifting_prob > threshold else "Below review threshold"
+        if shoplifting_prob > threshold:
+            accent = (92, 184, 253)
+        label += f"   {shoplifting_prob:.1%}"
+        cv2.line(panel, (16, 64), (width-16, 64), (80, 76, 72), 3)
+        cv2.line(panel, (16, 64), (16+int((width-32)*shoplifting_prob), 64), accent, 3)
+    cv2.putText(panel, "SENTINEL   /   MODEL SCORE     Q  EXIT", (16, 21), 0, .42, (197, 195, 190), 1, cv2.LINE_AA)
+    cv2.putText(panel, label, (16, 49), 0, min(.62,width/680), accent, 1, cv2.LINE_AA)
+    cv2.imshow('Sentinel | Sequence review', np.vstack((panel, frame)))
     if cv2.waitKey(10) & 0xFF == ord('q'):
         break
 
