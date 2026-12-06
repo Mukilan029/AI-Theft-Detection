@@ -1,10 +1,6 @@
 ![Sentinel — Video sequence review](./cover.svg)
 
-**[Camera demo](src/deploy.py) · [Training](src/train.py) · [Setup](#run-the-camera-demo)**
-
----
-
-A computer vision experiment that scores a rolling window of 30 webcam frames. The display shows the model score and whether it crosses the 80% review threshold.
+**What does 80% mean here?** It’s the cutoff for flagging a clip for review. [The camera demo](src/deploy.py) looks at the latest 30 frames, drops the oldest frame as each new one arrives and updates the score above the video.
 
 > A high score cannot establish intent or prove theft. Use consented test footage and review the full context. Never use a prediction alone to take action against someone.
 
@@ -19,7 +15,7 @@ python src/deploy.py
 
 The demo opens camera 0. Press **Q** in the video window to quit. Keep [the trained sequence model](models/sentinel_lstm.h5) and `yolov8n.pt` in their original locations.
 
-## Follow the data
+## From footage to a score
 
 | Stage | Source | Purpose |
 | --- | --- | --- |
