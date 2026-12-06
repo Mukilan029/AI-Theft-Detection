@@ -1,4 +1,8 @@
-# Sentinel · Video sequence review
+![Sentinel — Video sequence review](./cover.svg)
+
+**[Camera demo](src/deploy.py) · [Training](src/train.py) · [Setup](#run-the-camera-demo)**
+
+---
 
 A computer vision experiment that scores a rolling window of 30 webcam frames. The display shows the model score and whether it crosses the 80% review threshold.
 
